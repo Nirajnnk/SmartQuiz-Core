@@ -1,0 +1,21 @@
+# Java
+target/
+*.class
+*.jar
+*.war
+*.ear
+*.log
+
+# Node
+node_modules/
+dist/
+.DS_Store
+
+# IDEs
+.idea/
+.vscode/
+*.iml
+*.swp
+
+# Build artifacts
+build_log.txt
