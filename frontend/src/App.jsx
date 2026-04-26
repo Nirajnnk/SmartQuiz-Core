@@ -37,7 +37,8 @@ const App = () => {
           window.location.reload();
         }} />
         
-        <div className="container mx-auto px-4 py-8">
+        
+        <div className="container mx-auto px-4 pt-32 pb-12">
           <Routes>
             <Route path="/login" element={<Login onLogin={(user) => {
               setCurrentUser(user);
