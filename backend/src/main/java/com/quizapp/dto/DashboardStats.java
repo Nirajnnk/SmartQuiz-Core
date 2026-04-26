@@ -15,4 +15,5 @@ public class DashboardStats {
     private long totalQuestions;
     private long totalQuizzes;
     private long totalStudents;
+    private long totalAdmins;
 }

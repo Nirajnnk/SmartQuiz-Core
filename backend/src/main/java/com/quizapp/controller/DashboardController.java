@@ -40,6 +40,7 @@ public class DashboardController {
                 .totalQuestions(questionRepository.count())
                 .totalQuizzes(quizRepository.count())
                 .totalStudents(userRepository.countByRole(Role.ROLE_STUDENT))
+                .totalAdmins(userRepository.countByRole(Role.ROLE_ADMIN))
                 .build();
         return ResponseEntity.ok(stats);
     }
