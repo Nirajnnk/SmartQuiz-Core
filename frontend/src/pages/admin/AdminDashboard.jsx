@@ -1,6 +1,9 @@
 import React, { useEffect, useState } from "react";
 import { Routes, Route, Link, useLocation } from "react-router-dom";
-import { LayoutDashboard, BookOpen, HelpCircle, ClipboardList, Users, PlusCircle, BarChart3, Settings, ShieldCheck, ChevronRight } from "lucide-react";
+import { 
+  LayoutDashboard, BookOpen, HelpCircle, ClipboardList, Users, 
+  PlusCircle, ShieldCheck, ChevronRight, TrendingUp, Users2 
+} from "lucide-react";
 import api from "../../services/api";
 import ManageQuizzes from "./ManageQuizzes";
 import ManageStudents from "./ManageStudents";
@@ -19,32 +22,35 @@ const AdminDashboard = () => {
   ];
 
   return (
-    <div className="flex flex-col lg:flex-row gap-8 animate-in fade-in transition-all duration-700">
-      {/* Sidebar */}
-      <aside className="w-full lg:w-72 shrink-0">
-        <div className="card border-none shadow-xl border-t-8 border-slate-800 p-8 space-y-8 sticky top-8 bg-white overflow-hidden group">
-          <div className="flex items-center gap-3 border-b border-slate-100 pb-6 relative z-10">
-             <div className="w-10 h-10 bg-slate-900 rounded-xl flex items-center justify-center text-white rotate-3 shadow-lg group-hover:rotate-0 transition-transform">
-                <ShieldCheck size={22} />
+    <div className="flex flex-col lg:flex-row gap-8 animate-fade-in">
+      {/* Sidebar - Redesigned with Glassmorphism */}
+      <aside className="w-full lg:w-80 shrink-0">
+        <div className="glass rounded-[2.5rem] p-8 space-y-8 sticky top-32">
+          <div className="flex items-center gap-4 border-b border-slate-100 pb-8">
+             <div className="w-12 h-12 bg-indigo-600 rounded-2xl flex items-center justify-center text-white shadow-xl shadow-indigo-600/20">
+                <ShieldCheck size={24} />
              </div>
-             <h2 className="text-xl font-black text-slate-800 uppercase tracking-tighter">Trainer Panel</h2>
+             <div>
+                <h2 className="text-xl font-black text-slate-800 uppercase tracking-tighter">Trainer Panel</h2>
+                <p className="text-[10px] font-black text-indigo-500 uppercase tracking-widest">Administrator</p>
+             </div>
           </div>
           
-          <nav className="space-y-3 relative z-10">
+          <nav className="space-y-2">
             {menuItems.map((item) => {
               const isActive = location.pathname === item.path || (item.path !== "/admin" && location.pathname.startsWith(item.path));
               return (
                 <Link
                   key={item.path}
                   to={item.path}
-                  className={`flex items-center justify-between p-4 rounded-2xl font-black text-sm tracking-wide transition-all ${
+                  className={`flex items-center justify-between px-5 py-4 rounded-2xl font-bold transition-all ${
                     isActive 
-                      ? "bg-primary-600 text-white shadow-xl shadow-primary-600/20 scale-[1.03]" 
-                      : "text-slate-500 hover:bg-slate-50 hover:text-primary-600"
+                      ? "bg-indigo-600 text-white shadow-2xl shadow-indigo-600/30 scale-[1.02]" 
+                      : "text-slate-500 hover:bg-indigo-50 hover:text-indigo-600"
                   }`}
                 >
-                  <div className="flex items-center gap-3">
-                    {React.cloneElement(item.icon, { size: 20, strokeWidth: 2.5 })}
+                  <div className="flex items-center gap-4">
+                    {React.cloneElement(item.icon, { size: 20 })}
                     {item.label}
                   </div>
                   {isActive && <ChevronRight size={18} className="animate-in slide-in-from-left-2" />}
@@ -53,23 +59,21 @@ const AdminDashboard = () => {
             })}
           </nav>
 
-          <div className="pt-8 border-t border-slate-100 relative z-10">
-             <div className="bg-slate-50 rounded-2xl p-4 border border-slate-100">
-                <p className="text-xs font-black text-slate-400 uppercase tracking-[0.2em] mb-2 px-1">Quick Actions</p>
-                <div className="grid grid-cols-2 gap-2">
-                   <Link to="/admin/quizzes" className="flex flex-col items-center gap-1.5 p-3 rounded-xl bg-white border border-slate-200 hover:border-primary-300 hover:bg-primary-50 transition-all text-primary-600">
-                      <PlusCircle size={18} />
-                      <span className="text-[10px] font-black uppercase">Quiz</span>
+          <div className="pt-6">
+             <div className="bg-slate-50 rounded-3xl p-6 border border-slate-100">
+                <p className="text-[10px] font-black text-slate-400 uppercase tracking-[0.2em] mb-4 px-1">Quick Actions</p>
+                <div className="grid grid-cols-2 gap-3">
+                   <Link to="/admin/questions" className="flex flex-col items-center gap-2 p-4 rounded-2xl bg-white border border-slate-200 hover:border-indigo-300 hover:shadow-lg hover:shadow-indigo-600/5 transition-all text-indigo-600">
+                      <PlusCircle size={20} />
+                      <span className="text-[10px] font-black uppercase tracking-tighter">Add Quest</span>
                    </Link>
-                   <button className="flex flex-col items-center gap-1.5 p-3 rounded-xl bg-white border border-slate-200 hover:border-primary-300 hover:bg-primary-50 transition-all text-primary-600">
-                      <Settings size={18} />
-                      <span className="text-[10px] font-black uppercase">Config</span>
-                   </button>
+                   <Link to="/admin/quizzes" className="flex flex-col items-center gap-2 p-4 rounded-2xl bg-white border border-slate-200 hover:border-indigo-300 hover:shadow-lg hover:shadow-indigo-600/5 transition-all text-indigo-600">
+                      <PlusCircle size={20} />
+                      <span className="text-[10px] font-black uppercase tracking-tighter">New Quiz</span>
+                   </Link>
                 </div>
              </div>
           </div>
-
-          <div className="absolute bottom-0 right-0 w-32 h-32 bg-primary-600 rounded-full blur-3xl opacity-50 translate-y-1/2 translate-x-1/2"></div>
         </div>
       </aside>
 
@@ -92,7 +96,8 @@ const Overview = () => {
         totalQuizzes: 0,
         totalQuestions: 0,
         totalStudents: 0,
-        totalSubjects: 0
+        totalSubjects: 0,
+        totalAdmins: 0
     });
     const [loading, setLoading] = useState(true);
 
@@ -111,35 +116,54 @@ const Overview = () => {
     }, []);
 
     return (
-        <div className="space-y-8 animate-in fade-in transition-all duration-700">
-            <div className="flex flex-col gap-2 border-b border-slate-200 pb-6 relative group">
-                <h1 className="text-3xl font-black text-slate-800 tracking-tighter uppercase italic">Dashboard Overview</h1>
-                <p className="text-slate-500 font-medium text-lg">Real-time platform analytics & activity</p>
-                <div className="absolute bottom-0 left-0 w-1/4 h-1 bg-primary-600 rounded-full group-hover:w-1/2 transition-all duration-1000"></div>
+        <div className="space-y-8">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-200 pb-8">
+                <div>
+                   <h1 className="text-4xl font-black text-slate-800 tracking-tighter uppercase italic">Platform Overview</h1>
+                   <p className="text-slate-500 font-medium text-lg mt-1">Real-time platform analytics & activity</p>
+                </div>
+                <div className="flex items-center gap-2 bg-emerald-50 text-emerald-600 px-4 py-2 rounded-xl border border-emerald-100">
+                   <TrendingUp size={18} />
+                   <span className="text-xs font-black uppercase tracking-widest">System Live</span>
+                </div>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-                <AnalyticCard label="Total Quizzes" value={loading ? "..." : stats.totalQuizzes} trends="Live Data" icon={<ClipboardList />} color="bg-primary-600 text-white shadow-primary-600/20" />
-                <AnalyticCard label="Total Subjects" value={loading ? "..." : stats.totalSubjects} trends="Live Data" icon={<BookOpen />} color="bg-slate-800 text-white shadow-slate-800/20" />
-                <AnalyticCard label="Active Questions" value={loading ? "..." : stats.totalQuestions} trends="Live Data" icon={<HelpCircle />} color="bg-emerald-600 text-white shadow-emerald-600/20" />
-                <AnalyticCard label="Total Students" value={loading ? "..." : stats.totalStudents} trends="Live Data" icon={<Users />} color="bg-primary-600 text-white shadow-primary-600/20" />
+            {/* Top Stats - 5 Cards for 5 metrics */}
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
+                <AnalyticCard label="Total Quizzes" value={loading ? "..." : stats.totalQuizzes} icon={<ClipboardList />} theme="indigo" />
+                <AnalyticCard label="Question Bank" value={loading ? "..." : stats.totalQuestions} icon={<HelpCircle />} theme="emerald" />
+                <AnalyticCard label="Total Students" value={loading ? "..." : stats.totalStudents} icon={<Users />} theme="amber" />
+                <AnalyticCard label="Total Admins" value={loading ? "..." : stats.totalAdmins} icon={<Users2 />} theme="slate" />
+                <AnalyticCard label="Subjects" value={loading ? "..." : stats.totalSubjects} icon={<BookOpen />} theme="indigo-light" />
             </div>
 
-            <div className="card border-none shadow-2xl p-10 bg-white relative overflow-hidden group border-t-8 border-primary-600">
-                <div className="absolute top-0 right-0 w-64 h-64 bg-primary-50 rounded-full blur-3xl opacity-50 -translate-y-1/2 translate-x-1/2 group-hover:scale-125 transition-transform duration-1000"></div>
-                <div className="relative z-10 flex flex-col md:row items-center justify-between gap-8">
-                    <div className="max-w-xl space-y-4">
-                        <h3 className="text-3xl font-black text-slate-800 tracking-tight leading-tight uppercase">Ready to launch a new <span className="text-primary-600 underline underline-offset-8 decoration-primary-600/20">Learning Session?</span></h3>
-                        <p className="text-slate-500 font-medium text-lg">Create subjects, define topics, build your question bank, and schedule time-bound quizzes for your students in minutes.</p>
-                        <div className="flex gap-4 pt-4">
-                            <Link to="/admin/quizzes" className="btn-primary h-14 px-8 rounded-2xl flex items-center gap-3 text-lg font-black shadow-xl shadow-primary-600/30 active:scale-95">
-                                Start Scheduling <PlusCircle size={22} />
-                            </Link>
-                            <button className="px-8 py-4 rounded-2xl border-2 border-slate-100 text-slate-500 font-black hover:border-slate-200 hover:bg-slate-50 transition-all text-sm uppercase tracking-widest shadow-sm">Review Results</button>
-                        </div>
+            {/* Hero Section with Illustration */}
+            <div className="glass rounded-[3rem] p-10 relative overflow-hidden group border-none shadow-2xl shadow-indigo-600/5">
+                <div className="absolute top-0 right-0 w-1/2 h-full hidden lg:block">
+                   <img 
+                    src="/admin_analytics_illustration.png" 
+                    alt="Analytics" 
+                    className="w-full h-full object-contain object-right p-8 transform group-hover:scale-105 transition-transform duration-1000"
+                    onError={(e) => { e.target.src = 'https://img.freepik.com/free-vector/analytics-process-concept-illustration_114360-4456.jpg'; }}
+                   />
+                </div>
+                <div className="relative z-10 max-w-xl space-y-6">
+                    <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-indigo-50 text-indigo-600 border border-indigo-100">
+                       <span className="w-2 h-2 rounded-full bg-indigo-600 animate-pulse"></span>
+                       <span className="text-[10px] font-black uppercase tracking-widest">Action Center</span>
                     </div>
-                    <div className="hidden lg:flex w-64 h-64 bg-slate-100 rounded-3xl items-center justify-center text-slate-500 border-4 border-white shadow-2xl skew-x-3 group-hover:skew-x-0 transition-transform duration-700">
-                        <LayoutDashboard size={96} strokeWidth={1} />
+                    <h3 className="text-4xl font-black text-slate-800 tracking-tight leading-none uppercase">Manage Your <span className="text-indigo-600 italic">Academic</span> <br />Content Digitally.</h3>
+                    <p className="text-slate-500 font-medium text-lg leading-relaxed">
+                       Easily manage subjects, hierarchical topics, and your comprehensive question bank. 
+                       Schedule time-bound exams with granular controls.
+                    </p>
+                    <div className="flex flex-wrap gap-4 pt-4">
+                        <Link to="/admin/quizzes" className="btn-primary px-8 h-16 shadow-2xl shadow-indigo-600/20">
+                            Launch New Quiz <PlusCircle size={20} />
+                        </Link>
+                        <Link to="/admin/students" className="px-8 py-4 rounded-2xl bg-white border-2 border-slate-100 text-slate-700 font-bold hover:bg-slate-50 transition-all flex items-center gap-2">
+                            Manage Users
+                        </Link>
                     </div>
                 </div>
             </div>
@@ -147,19 +171,30 @@ const Overview = () => {
     );
 };
 
-const AnalyticCard = ({ label, value, trends, icon, color }) => (
-    <div className={`card ${color} border-none p-8 flex flex-col justify-between h-48 shadow-2xl relative group overflow-hidden`}>
-        <div className="absolute top-0 right-0 p-6 opacity-20 transform group-hover:scale-150 transition-transform duration-700">
-            {React.cloneElement(icon, { size: 64, strokeWidth: 1.5 })}
+const AnalyticCard = ({ label, value, icon, theme }) => {
+    const themes = {
+        indigo: "bg-indigo-600 text-white shadow-indigo-600/20",
+        emerald: "bg-emerald-500 text-white shadow-emerald-500/20",
+        amber: "bg-amber-500 text-white shadow-amber-500/20",
+        slate: "bg-slate-800 text-white shadow-slate-800/20",
+        "indigo-light": "bg-indigo-50 text-indigo-600 border border-indigo-100 shadow-none"
+    };
+
+    return (
+        <div className={`${themes[theme]} p-6 rounded-[2rem] flex flex-col justify-between h-40 relative group overflow-hidden transition-all hover:-translate-y-1 hover:shadow-2xl`}>
+            <div className={`absolute -top-4 -right-4 p-8 opacity-10 transform group-hover:scale-125 transition-transform duration-700 ${theme === 'indigo-light' ? 'text-indigo-600' : 'text-white'}`}>
+                {React.cloneElement(icon, { size: 80, strokeWidth: 1.5 })}
+            </div>
+            <div className="relative z-10">
+                <p className={`font-black text-[10px] uppercase tracking-[0.2em] mb-1 ${theme === 'indigo-light' ? 'text-indigo-400' : 'text-white/60'}`}>{label}</p>
+                <h3 className="text-3xl font-black tracking-tight">{value}</h3>
+            </div>
+            <div className="relative z-10 flex items-center gap-2">
+                <div className={`w-8 h-1 rounded-full ${theme === 'indigo-light' ? 'bg-indigo-200' : 'bg-white/20'}`}></div>
+                <span className="text-[10px] font-black uppercase opacity-60">Live</span>
+            </div>
         </div>
-        <div className="relative z-10">
-            <p className="text-white/60 font-black text-xs uppercase tracking-[0.2em] mb-1">{label}</p>
-            <h3 className="text-4xl font-black tracking-tight">{value}</h3>
-        </div>
-        <div className="relative z-10 bg-white/10 backdrop-blur-md px-3 py-1.5 rounded-xl border border-white/10 w-fit">
-            <p className="text-[10px] font-black uppercase italic tracking-tighter">{trends}</p>
-        </div>
-    </div>
-);
+    );
+};
 
 export default AdminDashboard;
